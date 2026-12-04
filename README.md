@@ -36,7 +36,7 @@ A complete mobile-first Progressive Web App (PWA) for couples to share daily que
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3001](http://localhost:3001)
+   Open [http://localhost:3400](http://localhost:3400)
 
 ## Supabase Configuration
 
