@@ -1,4 +1,5 @@
 import { TranslatePanel, Translated } from '../../translation'
+import { SeSomKnapp } from '../../se-som-knapp'
 import { coupleTitle, memberName, type AdminRoom, type AdminRoomQuestion } from '../types'
 
 const nf = new Intl.NumberFormat('nb-NO')
@@ -37,6 +38,13 @@ export function CoupleAnswers({ room, questions }: { room: AdminRoom; questions:
                     <p className="text-xs text-muted-foreground">
                         {room.members.map((m) => m.email).filter(Boolean).join(' · ')}
                     </p>
+                )}
+                {room.members.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-2">
+                        {room.members.map((m) => (
+                            <SeSomKnapp key={m.user_id} userId={m.user_id} navn={memberName(m)} />
+                        ))}
+                    </div>
                 )}
             </div>
 
