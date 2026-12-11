@@ -219,7 +219,9 @@
     "iosStep2Desc": "Legg til på Hjem-skjerm",
     "iosStep3Title": "Trykk \"Legg til\"",
     "iosStep3Desc": "Appen dukker opp på hjemskjermen din",
-    "iosGotIt": "Skjønner"
+    "iosGotIt": "Skjønner",
+    "admin": "Admin",
+    "adminDesc": "Tall og grafer for bruken av appen."
   },
   "onboarding": {
     "setupProfile": "Sett opp profilen din",

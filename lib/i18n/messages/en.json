@@ -219,7 +219,9 @@
     "iosStep2Desc": "Add to Home Screen",
     "iosStep3Title": "Tap \"Add\"",
     "iosStep3Desc": "The app will appear on your home screen",
-    "iosGotIt": "Got it"
+    "iosGotIt": "Got it",
+    "admin": "Admin",
+    "adminDesc": "Usage numbers and charts for the app."
   },
   "onboarding": {
     "setupProfile": "Set up your profile",

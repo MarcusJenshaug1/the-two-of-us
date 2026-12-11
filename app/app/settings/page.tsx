@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/lib/supabase/auth-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { LogOut, User, Users, Heart, Download, Share, PlusSquare, CheckCircle2, Camera, Bell, BellOff, BellRing, Globe } from 'lucide-react'
+import { LogOut, User, Users, Heart, Download, Share, PlusSquare, CheckCircle2, Camera, Bell, BellOff, BellRing, Globe, BarChart3, ChevronRight } from 'lucide-react'
 import { useNotifications } from '@/hooks/use-notifications'
 import { useToast } from '@/components/ui/toast'
 import { usePwaInstall } from '@/hooks/usePwaInstall'
@@ -42,6 +43,7 @@ export default function SettingsPage() {
     const [room, setRoom] = useState<any>(null)
     const [partner, setPartner] = useState<any>(null)
     const [memberCount, setMemberCount] = useState(0)
+    const [isAdmin, setIsAdmin] = useState(false)
     const [name, setName] = useState('')
     const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
     const [anniversary, setAnniversary] = useState('')
@@ -111,6 +113,9 @@ export default function SettingsPage() {
         }
 
         loadSettings()
+        supabase.rpc('is_admin').then(({ data }) => {
+            if (mounted) setIsAdmin(data === true)
+        })
         return () => { mounted = false }
     }, [user, supabase])
 
@@ -498,6 +503,20 @@ export default function SettingsPage() {
                     </div>
                 </div>
             </section>
+
+            {isAdmin && (
+                <Link
+                    href="/app/admin"
+                    className="flex items-center gap-3 bg-card border border-border rounded-2xl p-4 hover:border-rose-300 transition-colors"
+                >
+                    <BarChart3 className="w-5 h-5 text-rose-500 shrink-0" />
+                    <div className="flex-1">
+                        <p className="font-medium text-sm">{t('admin')}</p>
+                        <p className="text-xs text-muted-foreground">{t('adminDesc')}</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                </Link>
+            )}
 
             {/* Version */}
             <div className="text-center text-xs text-muted-foreground/80 pt-4">
