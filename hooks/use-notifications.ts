@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { useAuth } from '@/lib/supabase/auth-provider'
+import { lesSeSomVis } from '@/lib/se-som'
 
 const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || ''
 
@@ -28,6 +29,12 @@ export function useNotifications() {
     // Reusable check function
     const checkStatus = useCallback(() => {
         if (!user) return
+
+        // The push subscription belongs to the admin's device, not to the user being viewed.
+        if (lesSeSomVis()) {
+            setStatus('unsupported')
+            return
+        }
 
         if (!('Notification' in window) || !('serviceWorker' in navigator)) {
             setStatus('unsupported')
@@ -78,6 +85,7 @@ export function useNotifications() {
 
     const subscribe = useCallback(async (): Promise<{ ok: boolean; reason?: string }> => {
         if (!user) return { ok: false, reason: 'no-user' }
+        if (lesSeSomVis()) return { ok: false, reason: 'se-som' }
         if (!VAPID_PUBLIC_KEY) return { ok: false, reason: 'no-vapid-key' }
         setIsSubscribing(true)
 
@@ -130,7 +138,7 @@ export function useNotifications() {
     }, [user, supabase])
 
     const unsubscribe = useCallback(async () => {
-        if (!user) return
+        if (!user || lesSeSomVis()) return
 
         try {
             const registration = await navigator.serviceWorker.ready

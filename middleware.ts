@@ -1,5 +1,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { SE_SOM_COOKIE, SE_SOM_VIS_COOKIE } from '@/lib/se-som'
+import { avsluttSeSom, lesSeSomOkt } from '@/lib/se-som-server'
 
 export async function middleware(request: NextRequest) {
     let response = NextResponse.next({
@@ -21,6 +23,10 @@ export async function middleware(request: NextRequest) {
         })
     }
 
+    // Every cookie the auth client writes, so a redirect can carry all of them. Each set/remove
+    // below replaces `response`, which would otherwise keep only the last one.
+    const authCookies = new Map<string, { value: string; options: CookieOptions }>()
+
     const supabase = createServerClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL!,
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -30,6 +36,7 @@ export async function middleware(request: NextRequest) {
                     return request.cookies.get(name)?.value
                 },
                 set(name: string, value: string, options: CookieOptions) {
+                    authCookies.set(name, { value, options })
                     request.cookies.set({
                         name,
                         value,
@@ -47,6 +54,7 @@ export async function middleware(request: NextRequest) {
                     })
                 },
                 remove(name: string, options: CookieOptions) {
+                    authCookies.set(name, { value: '', options })
                     request.cookies.set({
                         name,
                         value: '',
@@ -66,6 +74,29 @@ export async function middleware(request: NextRequest) {
             },
         }
     )
+
+    const seSomRaw = request.cookies.get(SE_SOM_COOKIE)?.value
+    if (seSomRaw) {
+        const okt = lesSeSomOkt(seSomRaw)
+        if (!okt || okt.exp <= Date.now()) {
+            const resultat = await avsluttSeSom(supabase, okt)
+            if (resultat === 'feil') {
+                // Still signed in as the user. Keep the cookies so the next request tries again.
+                const feil = new NextResponse('Kunne ikke avslutte «Se som». Last siden på nytt om litt.', {
+                    status: 503,
+                    headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '5' },
+                })
+                for (const [name, { value, options }] of authCookies) feil.cookies.set({ name, value, ...options })
+                return feil
+            }
+            const til = resultat === 'admin' && okt ? `/app/admin/users/${okt.targetId}` : '/sign-in'
+            const redirect = NextResponse.redirect(new URL(til, request.url))
+            for (const [name, { value, options }] of authCookies) redirect.cookies.set({ name, value, ...options })
+            redirect.cookies.delete(SE_SOM_COOKIE)
+            redirect.cookies.delete(SE_SOM_VIS_COOKIE)
+            return redirect
+        }
+    }
 
     const { data: { user } } = await supabase.auth.getUser()
 

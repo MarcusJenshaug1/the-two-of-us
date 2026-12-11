@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from './client'
+import { stoppSeSom } from '../se-som'
 import { Session, User } from '@supabase/supabase-js'
 
 type AuthContextType = {
@@ -159,6 +160,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, [pathname])
 
     const signOut = async () => {
+        // A global sign-out here would sign the real user out on all their devices.
+        if (await stoppSeSom()) return
         try {
             await supabase.auth.signOut()
         } catch {

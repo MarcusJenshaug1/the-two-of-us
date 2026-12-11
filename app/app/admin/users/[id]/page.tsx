@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { TranslatePanel, Translated } from '../../translation'
+import { SeSomKnapp } from '../../se-som-knapp'
 
 export const metadata = { title: 'Admin · Svar' }
 
@@ -76,6 +77,9 @@ export default async function AdminUserAnswersPage({ params }: { params: Promise
                         </>
                     )}
                 </p>
+                <div className="pt-2">
+                    <SeSomKnapp userId={user.user_id} navn={user.name || user.email || 'brukeren'} />
+                </div>
             </div>
 
             {answers.length > 0 && <TranslatePanel texts={texts} />}

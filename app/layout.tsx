@@ -7,6 +7,7 @@ import { AppUpdateNotifier } from "@/components/app-update-notifier";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { LocaleProvider } from "@/lib/i18n";
 import { AppAnalytics } from "@/components/analytics";
+import { SeSomBanner } from "@/components/se-som-banner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -69,6 +70,7 @@ export default function RootLayout({
                         <ToastProvider>
                             <ServiceWorkerRegister />
                             <AppUpdateNotifier />
+                            <SeSomBanner />
                             {children}
                         </ToastProvider>
                     </AuthProvider>
