@@ -61,9 +61,14 @@ export function AdminDashboard({ stats, period }: { stats: AdminStats; period: P
                 <div className="space-y-1">
                     <h1 className="text-2xl font-semibold tracking-tight">Admin</h1>
                     <p className="text-sm text-muted-foreground">Bruk av appen. Oppdatert {generatedAt}.</p>
-                    <Link href="/app/admin/users" className="inline-block text-sm font-medium text-primary hover:underline underline-offset-4">
-                        Se brukere og svar
-                    </Link>
+                    <div className="flex gap-4 text-sm font-medium">
+                        <Link href="/app/admin/couples" className="text-primary hover:underline underline-offset-4">
+                            Par og svar
+                        </Link>
+                        <Link href="/app/admin/users" className="text-primary hover:underline underline-offset-4">
+                            Brukere
+                        </Link>
+                    </div>
                 </div>
                 <nav aria-label="Periode" className="flex rounded-xl border border-border bg-card p-1 text-xs font-medium">
                     {PERIODS.map((p) => (
