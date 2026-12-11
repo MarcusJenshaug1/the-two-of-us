@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
             <div className="prose prose-zinc prose-sm max-w-none space-y-6 text-foreground leading-relaxed">
                 <p>
-                    <strong>Last updated:</strong> June 2025
+                    <strong>Last updated:</strong> December 2026
                 </p>
 
                 <section className="space-y-3">
@@ -37,8 +37,9 @@ export default function PrivacyPage() {
                 <section className="space-y-3">
                     <h2 className="text-xl font-semibold text-foreground">How we use it</h2>
                     <p>
-                        Your data is used solely to power The Two of Us experience for you and
-                        your partner. We do not sell, share, or monetise your personal data.
+                        Your data is used to power The Two of Us experience for you and your
+                        partner, and by the administrator as described under Data storage. We
+                        do not sell, share, or monetise your personal data.
                     </p>
                 </section>
 
@@ -46,16 +47,25 @@ export default function PrivacyPage() {
                     <h2 className="text-xl font-semibold text-foreground">Data storage</h2>
                     <p>
                         All data is stored securely using Supabase infrastructure with
-                        row-level security policies. Only you and your partner can access
-                        your room&apos;s data.
+                        row-level security policies. No users other than you and your
+                        partner can see your room&apos;s data.
+                    </p>
+                    <p>
+                        The administrator of The Two of Us can see your answers to the daily
+                        questions and your partner&apos;s answers to the same questions,
+                        together with your name, email address, when you signed up and last
+                        signed in, who your partner is, and how many questions you have
+                        answered. This is used for support, moderation and to improve the
+                        questions, and is limited to the administrator.
                     </p>
                 </section>
 
                 <section className="space-y-3">
                     <h2 className="text-xl font-semibold text-foreground">Cookies</h2>
                     <p>
-                        We use essential cookies for authentication. We do not use tracking
-                        cookies or third-party analytics.
+                        We use essential cookies for authentication and no tracking cookies.
+                        We use Vercel Web Analytics to count page views; it does not use
+                        cookies or identify you personally.
                     </p>
                 </section>
 

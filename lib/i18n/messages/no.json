@@ -58,7 +58,7 @@
     "featureDateIdeasTitle": "Date-ideer",
     "featureDateIdeasDesc": "Bla gjennom, lagre og planlegg date-ideer — eller oppdag populære fra andre par.",
     "featurePrivacyTitle": "Privat og sikkert",
-    "featurePrivacyDesc": "Designet med personvern i tankene. Rommet ditt deles kun med partneren din.",
+    "featurePrivacyDesc": "Designet med personvern i tankene. Ingen andre brukere enn deg og partneren din kan se rommet ditt.",
     "howItWorksTitle": "Klar på",
     "howItWorksTitleAccent": " 60 sekunder.",
     "step1Title": "Opprett et rom",
@@ -87,7 +87,7 @@
     "faq1q": "Er det gratis?",
     "faq1a": "The Two of Us er for øyeblikket gratis å bruke i betaperioden. Vi kan introdusere valgfrie premiumfunksjoner i fremtiden.",
     "faq2q": "Er det privat?",
-    "faq2a": "Ja. Rommet ditt deles kun med partneren din. Vi selger ikke data eller viser annonser.",
+    "faq2a": "Ja. Ingen andre brukere enn deg og partneren din kan se rommet ditt. Administratoren av appen kan lese svar for brukerstøtte og for å forbedre spørsmålene. Vi selger ikke data eller viser annonser.",
     "faq3q": "Kan vi bruke det sammen?",
     "faq3a": "Absolutt — det er bygget for to. Opprett et rom, inviter partneren din, og alt deles mellom dere.",
     "faq4q": "Må jeg installere en app?",
@@ -219,7 +219,9 @@
     "iosStep2Desc": "Legg til på Hjem-skjerm",
     "iosStep3Title": "Trykk \"Legg til\"",
     "iosStep3Desc": "Appen dukker opp på hjemskjermen din",
-    "iosGotIt": "Skjønner"
+    "iosGotIt": "Skjønner",
+    "admin": "Admin",
+    "adminDesc": "Tall og grafer for bruken av appen."
   },
   "onboarding": {
     "setupProfile": "Sett opp profilen din",
