@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { TranslatePanel, Translated } from '../../translation'
 
 export const metadata = { title: 'Admin · Svar' }
 
@@ -55,6 +56,7 @@ export default async function AdminUserAnswersPage({ params }: { params: Promise
     const user = ((usersRes.data ?? []) as AdminUser[]).find((u) => u.user_id === id)
     if (!user) notFound()
     const answers = (answersRes.data ?? []) as AdminAnswer[]
+    const texts = answers.flatMap((a) => [a.question_text, a.answer_text, a.partner_answer_text ?? ''])
 
     return (
         <div className="p-4 space-y-6 pt-8 md:pt-12 pb-24 max-w-2xl mx-auto">
@@ -76,6 +78,8 @@ export default async function AdminUserAnswersPage({ params }: { params: Promise
                 </p>
             </div>
 
+            {answers.length > 0 && <TranslatePanel texts={texts} />}
+
             {answers.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Ingen svar ennå.</p>
             ) : (
@@ -86,12 +90,19 @@ export default async function AdminUserAnswersPage({ params }: { params: Promise
                                 <span>{formatDay(a.date_key)}</span>
                                 {a.category && <span className="uppercase tracking-wider">{a.category}</span>}
                             </div>
-                            <p className="text-sm font-medium">{a.question_text}</p>
-                            <p className="text-sm whitespace-pre-wrap">{a.answer_text}</p>
+                            <div className="space-y-1">
+                                <p className="text-sm font-medium">{a.question_text}</p>
+                                <Translated text={a.question_text} />
+                            </div>
+                            <div className="space-y-1">
+                                <p className="text-sm whitespace-pre-wrap">{a.answer_text}</p>
+                                <Translated text={a.answer_text} />
+                            </div>
                             {a.partner_answer_text && (
                                 <div className="border-t border-border pt-3 space-y-1">
                                     <p className="text-[11px] text-muted-foreground">{a.partner_name || 'Partner'}</p>
                                     <p className="text-sm text-muted-foreground whitespace-pre-wrap">{a.partner_answer_text}</p>
+                                    <Translated text={a.partner_answer_text} />
                                 </div>
                             )}
                         </li>

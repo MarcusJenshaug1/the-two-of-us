@@ -1,3 +1,4 @@
+import { TranslatePanel, Translated } from '../../translation'
 import { coupleTitle, memberName, type AdminRoom, type AdminRoomQuestion } from '../types'
 
 const nf = new Intl.NumberFormat('nb-NO')
@@ -23,6 +24,7 @@ export function CoupleAnswers({ room, questions }: { room: AdminRoom; questions:
         }
     }
     const gridCols = columns.length >= 2 ? 'sm:grid-cols-2' : ''
+    const texts = questions.flatMap((q) => [q.question_text, ...q.answers.map((a) => a.answer_text)])
 
     return (
         <>
@@ -38,6 +40,8 @@ export function CoupleAnswers({ room, questions }: { room: AdminRoom; questions:
                 )}
             </div>
 
+            {questions.length > 0 && <TranslatePanel texts={texts} />}
+
             {questions.length === 0 ? (
                 <p className="text-sm text-muted-foreground">Ingen svar ennå.</p>
             ) : (
@@ -48,7 +52,10 @@ export function CoupleAnswers({ room, questions }: { room: AdminRoom; questions:
                                 <span>{formatDay(q.date_key)}</span>
                                 {q.category && <span className="uppercase tracking-wider">{q.category}</span>}
                             </div>
-                            <p className="text-sm font-medium">{q.question_text}</p>
+                            <div className="space-y-1">
+                                <p className="text-sm font-medium">{q.question_text}</p>
+                                <Translated text={q.question_text} />
+                            </div>
                             <div className={`grid gap-3 ${gridCols}`}>
                                 {columns.map((c) => {
                                     const answer = q.answers.find((a) => a.user_id === c.user_id)
@@ -57,7 +64,10 @@ export function CoupleAnswers({ room, questions }: { room: AdminRoom; questions:
                                         <div key={c.user_id} className="rounded-xl bg-background border border-border p-3 space-y-1">
                                             <p className="text-[11px] font-medium text-rose-600">{c.label}</p>
                                             {answer ? (
-                                                <p className="text-sm whitespace-pre-wrap">{answer.answer_text}</p>
+                                                <>
+                                                    <p className="text-sm whitespace-pre-wrap">{answer.answer_text}</p>
+                                                    <Translated text={answer.answer_text} />
+                                                </>
                                             ) : (
                                                 <p className="text-sm italic text-muted-foreground">Ikke svart</p>
                                             )}
