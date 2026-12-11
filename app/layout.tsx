@@ -6,7 +6,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import { AppUpdateNotifier } from "@/components/app-update-notifier";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { LocaleProvider } from "@/lib/i18n";
-import { Analytics } from "@vercel/analytics/next";
+import { AppAnalytics } from "@/components/analytics";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -73,7 +73,7 @@ export default function RootLayout({
                         </ToastProvider>
                     </AuthProvider>
                 </LocaleProvider>
-                <Analytics />
+                <AppAnalytics />
             </body>
         </html>
     );
